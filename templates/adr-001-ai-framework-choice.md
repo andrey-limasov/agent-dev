@@ -109,4 +109,4 @@
 - [Официальная документация CrewAI](https://docs.crewai.com/)
 - [CrewAI: Tools](https://docs.crewai.com/en/concepts/tools) и [CrewAI: Create Custom Tools](https://docs.crewai.com/en/learn/create-custom-tools) — объявление инструментов
 - *Добавьте ссылки на источники, которые вы реально читали при выборе (сравнения фреймворков, документация альтернатив).*
-- Внутренний шаблон тестирования: `templates/test_agent_mocked.py`
+- Внутренний шаблон тестирования: `templates/pytest_llm_mock.py` (тесты Crew на фальшивой LLM, практика 6)

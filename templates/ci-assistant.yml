@@ -1,0 +1,82 @@
+# CI репозитория помощника: lint и тесты на каждый Pull Request (практика 6).
+#
+# Копируется в репозиторий помощника:
+#   mkdir -p .github/workflows
+#   cp <клон курса>/templates/ci-assistant.yml .github/workflows/ci-assistant.yml
+#
+# Правило курса (docs/reliability.md, раздел 4; Definition of Done, разделы 5 и 6):
+# - ставится только requirements.txt; зависимости бэкенда для тестов generated/ не
+#   ставятся: эти тесты проверяют бэкенд, и в CI помощника их нет;
+# - быстрые тесты tests/ и тесты Crew — два отдельных шага, два процесса pytest:
+#   одной командой упадёт test_tests_do_not_import_crewai;
+# - реальных вызовов модели нет: тесты Crew идут на фальшивой LLM, сторож сети в
+#   tests_crew/conftest.py роняет тест при любой попытке подключения. Ключей, адресов
+#   модели и секретов в этом файле нет и не должно быть;
+# - каталог generated/ — вне lint-job;
+# - покрытие — только отчёт, без порога: строка TOTAL шага тестов Crew (общий файл
+#   .coverage обоих шагов, поэтому они в одном job) идёт в PR и в ADR 006.
+#
+# Время шагов смотрите в логе job: порог быстрых тестов чек-листа Definition of Done —
+# для шага tests/ (с --cov он идёт примерно вдвое дольше); к шагу тестов Crew порог не
+# относится.
+
+name: CI assistant
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      # --extend-exclude, а не --exclude: --exclude заменяет исключения ruff по умолчанию
+      - name: ruff check
+        run: ruff check --extend-exclude generated .
+
+      # По выбору команды; на коде практик 1–5 этот шаг обычно красный:
+      # - name: ruff format --check
+      #   run: ruff format --check --extend-exclude generated .
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CREWAI_TRACING_ENABLED: "false"
+      CREWAI_DISABLE_TELEMETRY: "true"
+      OTEL_SDK_DISABLED: "true"
+      CREWAI_DISABLE_VERSION_CHECK: "true"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Fast tests (tests/, без CrewAI)
+        run: python -m pytest -q --cov=ai
+
+      - name: Crew tests (tests_crew/, фальшивая LLM)
+        run: python -m pytest tests_crew -q --cov=ai --cov-append
