@@ -65,7 +65,10 @@ multi-agent/
 │   ├── materials-4.md                 # Материалы к циклу 4: СРС, справка по паттернам CrewAI, каркасы архитектуры Crew и ADR 004
 │   ├── workshop-5.md                  # Воркшоп 5: Контракт API и контракт результата помощника (90 мин)
 │   ├── practice-5.md                  # Практика 5: OpenAPI-схема и контракт результата (180 мин)
-│   └── materials-5.md                 # Материалы к циклу 5: входной билет, справка по Structured Output, каркасы контракта и ADR 005
+│   ├── materials-5.md                 # Материалы к циклу 5: входной билет, справка по Structured Output, каркасы контракта и ADR 005
+│   ├── workshop-6.md                  # Воркшоп 6: Чему верить в итоге Crew и как тестировать без модели (90 мин)
+│   ├── practice-6.md                  # Практика 6: Retry, fallback и тесты Crew на моках, CI помощника (180 мин)
+│   └── materials-6.md                 # Материалы к циклу 6: справки по мокам, guardrail задачи и повторам, каркасы docs/reliability.md и ADR 006
 │
 ├── workshops-teacher/                 # Методические материалы для преподавателя (только ветка teacher)
 │   ├── workshop1/
@@ -97,11 +100,16 @@ multi-agent/
 │   │   ├── workshop-5-scenario.md     # Поминутный сценарий воркшопа
 │   │   ├── workshop-5-cards.md        # Карточки эндпоинтов, сбоев и плохих ответов модели
 │   │   └── workshop-5-reference.md    # Эталоны: вердикты, контракт результата для «Заметок»
-│   └── practice5/
-│       └── practice-5-scenario.md     # Сценарий практики: тайминг, стоп-точки, оценка
+│   ├── practice5/
+│   │   └── practice-5-scenario.md     # Сценарий практики: тайминг, стоп-точки, оценка
+│   ├── workshop6/
+│   │   ├── workshop-6-scenario.md     # Поминутный сценарий воркшопа
+│   │   ├── workshop-6-cards.md        # Карточки итогов Crew, способов подмены, сбоев и поломок
+│   │   └── workshop-6-reference.md    # Эталоны: кто ловит, моки сценария, сбои, вердикты
+│   └── practice6/
+│       └── practice-6-scenario.md     # Сценарий практики: тайминг, стоп-точки, оценка
 │
 ├── templates/                         # Шаблоны для студентов
-│   ├── test_agent_mocked.py           # Шаблон тестирования с моками LLM
 │   ├── adr-001-ai-framework-choice.md # Шаблон Architecture Decision Record
 │   ├── tool-lsp-example.py            # Каркас трёх инструментов для кода (копируется как ai/tools/code_tools.py)
 │   ├── rag_pipeline.py                # Каркас индекса документации и Tool search_docs (копируется как ai/tools/rag_pipeline.py)
@@ -113,6 +121,11 @@ multi-agent/
 │   ├── structured_output_example.py   # Каркас контракта итога Crew и проверок кодом
 │   ├── assistant-cli.py               # Каркас запуска `python -m ai <сценарий>`
 │   ├── backend-week8-openapi.json     # Схема бэкенда недели 8 для запасного пути
+│   ├── pytest_llm_mock.py             # Каркас тестов Crew на фальшивой LLM (копируется как tests_crew/conftest.py)
+│   ├── guardrails_example.py          # Каркас проверки linter_result кодом (копируется как ai/guardrails.py)
+│   ├── retry_patterns.py              # Каркас повторов и совета при сбое LLM (копируется как ai/llm_errors.py)
+│   ├── ci-assistant.yml               # Шаблон job CI помощника: lint, tests/ и тесты Crew
+│   ├── test-coverage-report.md        # Пример отчёта о покрытии для PR и ADR 006
 │   └── sample-backend/                # Учебный бэкенд «Заметки»: main.py, README, CONTRIBUTING, ADR — если своего ещё нет
 ```
 
@@ -240,7 +253,7 @@ project-requirements-ai.md
 | Найти тему конкретной недели | `syllabus.md` (источник истины) |
 | Дать задание студентам | `workshops/workshop-1.md` |
 | Выдать список материалов для СРС | `workshops/materials-1.md` |
-| Показать пример тестирования | `templates/test_agent_mocked.py` |
+| Показать пример тестирования | `templates/pytest_llm_mock.py` |
 | Документировать выбор технологии | `templates/adr-001-ai-framework-choice.md` |
 
 ---
@@ -277,6 +290,7 @@ project-requirements-ai.md
 
 | Дата | Что изменено |
 |---|---|
+| 2026-11-15 | Структура проекта: файлы цикла 6 — `workshop-6.md`, `materials-6.md`, `practice-6.md`, сценарии, карточки и эталоны `workshop6/`, `practice6/`; шаблоны цикла 6 — `pytest_llm_mock.py`, `guardrails_example.py`, `retry_patterns.py`, `ci-assistant.yml`, `test-coverage-report.md`; `test_agent_mocked.py` удалён, шаблон тестирования с моками — `pytest_llm_mock.py` |
 | 2026-11-09 | Структура проекта: `workshops/practice-5.md`, сценарий практики 5, четыре шаблона цикла 5; `--isolated` пересматривается при появлении конфигурации ruff; из строки про CI убран GitLab CI |
 | 2026-11-07 | Структура проекта: файлы воркшопа 5 — `workshop-5.md`, `materials-5.md`, сценарий, карточки и эталоны `workshop5/`; в дереве добавлен `practice4/`; «Репозиторий бэкенда»: `/openapi.json` — при `APP_ENV=dev`, в `prod` схема отключена |
 | 2026-10-28 | Структура проекта: `workshops/practice-4.md`; шаблоны практики 4 — `crewai_example.py`, `generated_files.py`, `generated-conftest.py` |
@@ -289,5 +303,5 @@ project-requirements-ai.md
 
 ---
 
-*Последнее обновление: 28 октября 2026*
-*Версия документа: 1.9*
+*Последнее обновление: 15 ноября 2026*
+*Версия документа: 1.10*
