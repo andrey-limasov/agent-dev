@@ -1,7 +1,7 @@
 # ROADMAP.md — Дорожная карта разработки курса
 
-**Версия:** 1.20
-**Дата:** 2026-11-15
+**Версия:** 1.21
+**Дата:** 2026-11-16
 **Статус:** В разработке
 
 ---
@@ -30,7 +30,7 @@
 ├── Цикл 3 (Недели 5-6):   RAG и работа со знаниями                  готово
 ├── Цикл 4 (Недели 7-8):   Мульти-агентная оркестрация               готово
 ├── Цикл 5 (Недели 9-10):  Помощник и API бэкенда                    готово
-├── Цикл 6 (Недели 11-12): Надёжность, Guardrails и Тестирование     в процессе
+├── Цикл 6 (Недели 11-12): Надёжность, Guardrails и Тестирование     готово
 ├── Цикл 7 (Недели 13-14): Observability и Оптимизация               не начато
 └── Цикл 8 (Недели 15-16): Финальная интеграция и Защита             не начато
 ```
@@ -56,7 +56,7 @@
 - [x] `workshops/workshop-1.md` — Материалы для студентов (Воркшоп 1)
 - [x] `workshops/practice-1.md` — Материалы для студентов (Практика 1)
 - [x] `workshops/materials-1.md` — Список материалов для СРС к циклу 1
-- [x] `templates/test_agent_mocked.py` — Шаблон тестирования с моками
+- [x] `templates/test_agent_mocked.py` — Шаблон тестирования с моками (удалён в цикле 6, 2026-11-15: шаблон тестов с моками — `templates/pytest_llm_mock.py`)
 - [x] `templates/adr-001-ai-framework-choice.md` — Шаблон ADR
 - [x] `templates/sample-backend/` — Учебный бэкенд для практики 1, если своего ещё нет; с практики 3 — и корпус «Заметки» (README, `CONTRIBUTING.md`, `docs/adr/001-in-memory-storage.md`) для поиска по документации
 
@@ -184,7 +184,7 @@
 
 ---
 
-### Фаза 3: Циклы 5-6 — Интеграция и Надёжность (В ПРОЦЕССЕ)
+### Фаза 3: Циклы 5-6 — Интеграция и Надёжность (ЗАВЕРШЕНО)
 
 **Цель:** Разработать материалы для циклов 5 и 6.
 
@@ -242,17 +242,17 @@
 #### Цикл 6: Надёжность, Guardrails и Тестирование (Недели 11-12)
 
 - [x] `workshops/workshop-6.md` (DONE 2026-11-14) — что пропустили форма и код на настоящих итогах Crew (карточки Г1–Г6), стратегии мокирования на трёх поломках, моки сценария и сбои вызова модели в `docs/reliability.md`, параллельная проверка чужих моков на поломках Б1–Б6; ветка `feature/reliability`, черновик ADR 006
-- [ ] `workshops/practice-6.md`
+- [x] `workshops/practice-6.md` (DONE 2026-11-16) — тесты Crew в `tests_crew/` на фальшивой LLM с нативным вызовом Tool и сторожем сети, проверка `linter_result` кодом в слоте `check_result` (тесты раньше кода), явные `max_retries` и `timeout` в `get_llm()`, советы при сбоях модели без traceback, job CI `lint` и `test` с отчётом покрытия без порога, PR лучшего теста в бэкенд или причина, ADR 006 «Принято»; маршруты двух машин и одной машины
 - [x] `workshops/materials-6.md` (DONE 2026-11-14) — подготовка до 35 мин (входной билет — строка сверки практики 5), справки «Моки в курсе», «Guardrail задачи в CrewAI» и «Повторы вызова модели в версии курса» по `crewai==1.15.22`, каркасы `docs/reliability.md` и ADR 006 помощника
 - [x] `workshops-teacher/workshop6/workshop-6-scenario.md` (DONE 2026-11-14)
 - [x] `workshops-teacher/workshop6/workshop-6-cards.md` — бланк доски, карточки итогов Г1–Г6, способов подмены У1–У6, сбоев Л1–Л6, лист поломок Б1–Б6 и Д1–Д2 с бланком карты
 - [x] `workshops-teacher/workshop6/workshop-6-reference.md` — эталоны: кто ловит Г1–Г6, способы подмены и три поломки, моки сценария, сбои Л1–Л6 и таблица для чата, вердикты этапа 4, exit ticket
-- [ ] `workshops-teacher/practice6/practice-6-scenario.md`
-- [ ] `templates/pytest_llm_mock.py` — Расширенный шаблон мокирования LLM (переработать `test_agent_mocked.py`: сейчас там `app.agents` и `create_task`): фальшивая LLM — подкласс `BaseLLM` вместо `ai.run_crew.get_llm`, Crew и Tools настоящие
-- [ ] `templates/ci-assistant.yml` — Job CI репозитория помощника: шаг `tests/` и отдельный шаг тестов Crew на фальшивой LLM (сценарий в CI — pytest-тест)
-- [ ] `templates/guardrails_example.py` — Валидация итога: новая проверка кодом в слоте TODO `check_result`, guardrail задачи `Task(guardrail=…)` — по выбору команды; отказ — понятное сообщение и код возврата, файл в `generated/` остаётся человеку. Сбои вызова LLM — в `retry_patterns.py`
-- [ ] `templates/retry_patterns.py` — Повторы и fallback вызовов LLM по решению курса: явные `max_retries` и `timeout` в `get_llm()` (`timeout` подбирается вместе с `MAX_TASK_SECONDS`), своего цикла повторов вокруг `kickoff` нет; fallback — понятное сообщение, код возврата и совет человеку; автоматическое переключение на облако или Ollama — только пример по выбору, с решением в ADR 006 и тестом на моках. Повтор запроса схемы — в `openapi_client.py` цикла 5
-- [ ] `templates/test_coverage_report.md` — Пример отчёта о покрытии
+- [x] `workshops-teacher/practice6/practice-6-scenario.md` (DONE 2026-11-16)
+- [x] `templates/pytest_llm_mock.py` (DONE 2026-11-16; копируется как `tests_crew/conftest.py`, заменил удалённый `test_agent_mocked.py`) — Шаблон мокирования LLM: фальшивая LLM — подкласс `BaseLLM` вместо `ai.run_crew.get_llm`, Crew и Tools настоящие
+- [x] `templates/ci-assistant.yml` (DONE 2026-11-16) — Job CI репозитория помощника: шаг `tests/` и отдельный шаг тестов Crew на фальшивой LLM (сценарий в CI — pytest-тест)
+- [x] `templates/guardrails_example.py` (DONE 2026-11-16) — Валидация итога: новая проверка кодом в слоте TODO `check_result`, guardrail задачи `Task(guardrail=…)` — по выбору команды; отказ — понятное сообщение и код возврата, файл в `generated/` остаётся человеку. Сбои вызова LLM — в `retry_patterns.py`
+- [x] `templates/retry_patterns.py` (DONE 2026-11-16) — Повторы и fallback вызовов LLM по решению курса: явные `max_retries` и `timeout` в `get_llm()` (`timeout` подбирается вместе с `MAX_TASK_SECONDS`), своего цикла повторов вокруг `kickoff` нет; fallback — понятное сообщение, код возврата и совет человеку; автоматическое переключение на облако или Ollama — только пример по выбору, с решением в ADR 006 и тестом на моках. Повтор запроса схемы — в `openapi_client.py` цикла 5
+- [x] `templates/test-coverage-report.md` (DONE 2026-11-16) — Пример отчёта о покрытии (в плане — `test_coverage_report.md`; имя по правилу kebab-case для `.md`)
 
 **Темы (по syllabus):** Обработка галлюцинаций; guardrails; тестирование недетерминированных систем; запрет реальных вызовов LLM в CI/CD; фикстуры с предопределёнными JSON-ответами; retry и fallback; зелёный пайплайн.
 
@@ -265,7 +265,7 @@
 - Тесты Crew (решение автора курса): фальшивая LLM — подкласс `BaseLLM` с очередью ответов, подменяет `ai.run_crew.get_llm`; Crew и Tools настоящие; провайдера-заглушки в `AISettings` нет. Отдельный каталог (в проверке курса — `tests_crew/`, имя закрепляет практика 6), своя команда pytest (`python -m pytest tests_crew -q`), отдельный шаг CI; `tests/` и `test_tests_do_not_import_crewai` не меняются. Одна команда pytest на оба каталога и тест Crew в `tests/` ломают инвариант
 - Пять условий тестов Crew на `crewai==1.15.22`, проверены запуском: (1) две команды pytest и два шага CI; (2) `fetch_schema` подменяется в `ai.run_crew` и в `ai.tools.openapi_client`; (3) `ai.tools.generated_files.ASSISTANT_ROOT` — временный каталог (`tmp_path`), `AI_REPO_ROOT` — временный бэкенд; (4) `CREWAI_DISABLE_VERSION_CHECK=true` (в GitHub Actions проверку отключает и `CI=true`); (5) у фальшивой LLM `supports_function_calling()`, `call(..., **kwargs)` (CrewAI передаёт `from_task`, `from_agent`, `response_model`) и копия `messages` (`copy.deepcopy`). Не сокращать
 - Факты фальшивой LLM для фикстур: `TimeoutError` из `call` даёт `Crew не уложилась…` без повтора задачи, настоящий таймаут модели — `ConnectionError("Failed to connect to OpenAI API: Request timed out.")` с повтором; итог не JSON — ещё 3 вызова конвертера; `calculate_usage_metrics()` фальшивую LLM не считает (`вызовов LLM: 0` — норма); `filterwarnings = error` для тестов Crew не подходит (`DeprecationWarning` CrewAI). Тест сбоя проверяет текст строки, а не только код 1
-- Библиотека моков — `unittest.mock` и `monkeypatch`, без новых зависимостей; на `templates/test_agent_mocked.py` не ссылаться до его переработки (`pytest_llm_mock.py`). `syllabus.md`, `project-requirements-ai.md` и `course-overview.md` приведены к этому решению
+- Библиотека моков — `unittest.mock` и `monkeypatch`, без новых зависимостей; `templates/test_agent_mocked.py` удалён в цикле 6, шаблон тестов с моками — `templates/pytest_llm_mock.py`. `syllabus.md`, `project-requirements-ai.md` и `course-overview.md` приведены к этому решению
 - Сбои вызова LLM (решение автора курса): явные `max_retries` и `timeout` в `get_llm()`, имя параметра — `max_retries` (`num_retries` в 1.15.22 уходит в запрос и ломает каждый вызов); своего цикла повторов вокруг `kickoff` нет — попытки перемножатся с повторами библиотеки `openai` (2) и агента (`max_retry_limit`, 2): до 9 запросов на сбой. Fallback — минимум курса: понятное сообщение, код возврата и совет человеку (облако, Ollama, повторить позже). Автоматическое переключение на облако или Ollama — дополнение по выбору команды, только с решением в ADR 006, что уходит облачному провайдеру, и с тестом на моках
 - `timeout` подбирается вместе с `MAX_TASK_SECONDS = 900`: при 3 × `timeout` не меньше 900 с зависший вызов закончится не строкой `Сбой запуска: … Request timed out.` после 9 запросов, а строкой `Crew не уложилась…` после 3 запросов (тоже исход «Сбой запуска»); с таймаутом по умолчанию (10 мин) — около 30 минут. Строку `Crew не уложилась в 900 с…` из `run_and_check` не заменять, а дополнять
 - Тексты для человека по сбоям Л1, Л2, Л5 практика 6 печатает после строки `Сбой запуска: …` из неизменяемого `run_and_check` или предпроверкой в `main()` до `kickoff`, как Л4; заменить текст `run_and_check` — вопрос автору курса до практики 6
@@ -274,10 +274,18 @@
 - `crewai==1.15.22` и `ruff==0.17.0` в `requirements.txt` не меняются; CI ставит только `requirements.txt`, `generated/` вне lint-job
 - PR лучшего теста в бэкенд (решение автора курса): критерий без опоры на тест-план бэкенда — тест прошёл у человека, значения сверены с кодом, нет дубля с тестами команды в бэкенде; тест-план — по желанию; PR — после практики 6 «Конфигурирования», при GitFlow — в `develop`. До PR человек прогоняет `ruff check`, `ruff format --check` и mypy бэкенда (у бэкенда `ruff 0.17.1`, джоб `lint` с недели 12 проверяет и `tests/`). Тест для бэкенда собирается pytest-конфигурацией бэкенда (`pythonpath`, `DATABASE_URL`), а не `generated/conftest.py` помощника
 - Предупреждение: каркас `tests/test_main.py` бэкенда на практике 6 «Конфигурирования» уже содержит `test_version` — типичный тест помощника к `GET /version` окажется дублем, и у большинства команд на своём бэкенде PR, скорее всего, не откроется; причина записывается в `docs/reliability.md`, раздел 4, строка 7. Учебный бэкенд «Заметки» — без PR
-- В ТЗ воркшопа не названы: покрытие AI-логики не меньше 40 % (`project-requirements-ai.md`), `templates/test_coverage_report.md`, `pytest-cov` (в `requirements.txt` его нет) — решить при планировании практики 6
+- В ТЗ воркшопа не названы: покрытие AI-логики не меньше 40 % (`project-requirements-ai.md`), `templates/test-coverage-report.md`, `pytest-cov` (в `requirements.txt` его нет) — решить при планировании практики 6
 - Внеаудиторная нагрузка до практики 6 — около 1,5 ч (ДЗ воркшопа около 42 мин, PR практики 5, СРС около 45 мин) при той же нагрузке «Конфигурирования»: сверить при планировании практики 6
 - Exit ticket «Какой ответ модели ваши тесты на моках не поймают никогда и кто его поймает?» — блок 0 практики 6; типичные ответы — `workshop-6-reference.md`, раздел 6
 - Не менять: неизменяемое из «Обязательств практики 5 воркшопу 6 и практике 6» и «Обязательств практики 4 воркшопу 5 и практике 5», последний пункт; имена `docs/reliability.md` (разделы 1–4, строки С, Г1–Г6, П, Л1–Л6, строки 1–8 раздела 4), `docs/adr/006-reliability-and-mocks.md`, ветка `feature/reliability`; четыре исхода и их тексты из `ai/crew_result.py`
+
+**Обязательства практики 6 воркшопу 7 и циклам 7–8** (записаны при подготовке практики 6, проверить при планировании воркшопа 7):
+
+- Живой запуск после практики 6 часто заканчивается «Отказ кода»: Кодер пишет в `linter_result` «замечаний нет» при `I001` в файле теста, а проверка `linter_result` кодом это ловит (проверка курса, 4 запуска: свой бэкенд — код 0 и «Отказ кода», «Заметки» — дважды «Отказ кода»). Решение автора курса: циклу 7 разрешена правка `CODER_TASK` / `CODER_OUTPUT` в `ai/run_crew.py` (пересмотр решения практики 5 «промпты агентов не менять: неверно заполненное поле ловят тест и сверка»), чтобы Кодер переносил итог `run_linter` в поле `linter_result`; фраза порядка в `CODER_TASK` из практики 5 остаётся дословно. Проверку `linter_result` в `check_result` и тексты `run_and_check` при этом не менять
+- Факт для воркшопа 7 (решение автора курса — записать и проверить при планировании; программа и DoD не меняются): настоящая `crewai.LLM` версии курса для `ollama/` и `openai/` идёт по ветке нативного вызова функций (`supports_function_calling()` — `True`), тесты Crew практики 6 написаны в этом формате. Программа (неделя 13), `templates/agent_logging.py` в плане и чек-лист DoD («цепочка Thought -> Action -> Observation») рассчитаны на текст ReAct; есть ли `Thought` в выводе нативной ветки, не проверялось
+- Контекст 4096: в проверочном запуске последний вызов Кодера занял 4086 из 4096 токенов (промпт до 3611 токенов). Практика 6 промпты не удлиняет; правка `CODER_TASK` и логирование цикла 7 не должны их удлинять без замера, иначе Ollama обрежет начало промпта (роль агента)
+- Не менять (на них стоят тесты и критерии практики 6): каталог `tests_crew/` и `tests_crew/conftest.py` (фикстуры `workspace`, `fake_llms`, `no_network`, классы `FakeLLM`, `FakeToolCallingLLM`); `ai/guardrails.py` (`linter_problems`, `not_found_problems`, имя `SAYS_CLEAN` — значение кортежа правит команда под своё правило); `ai/llm_errors.py` (`advice(exc, provider)`, `NO_OLLAMA`, `NO_CLOUD`, `TIMEOUT`, `TIMEOUT_CLOUD`, `RATE_LIMIT`, начало строк советов фиксирует курс); поля `llm_max_retries`, `llm_timeout_s`; `MAX_TASK_SECONDS = 900`, `max_retry_limit` агентам не задаётся. Обязательные тесты: `tests/test_team_contract.py::test_linter_clean_file_returns_0` и `::test_linter_findings_but_field_says_none_is_code_refusal`, `tests/test_llm_errors.py::test_advice`, `tests_crew/test_reliability.py::test_rowN_*`, `tests_crew/test_llm_failures.py` (`test_get_llm_takes_retries_and_timeout_from_settings[ollama|cloud]`, `test_model_down_prints_advice`). `pytest-cov==7.1.0` в `requirements.txt` помощника, `.coverage` в `.gitignore`. Строки `Сбой запуска: …`, `вызовов LLM: …` и совет печатаются **в stdout** — на `capsys` стоят тесты Crew: логирование цикла 7 не должно уводить их из stdout. Workflow `.github/workflows/ci-assistant.yml`: два шага pytest в одном job, только `requirements.txt`, без ключей и Ollama
+- Трассы `ai/traces/run-p6-l1.log`, `run-p6-l3.log`, `run-p6-01.log` — материал воркшопа 7 («аудит собственных лог-файлов»)
 
 **Зависимости:**
 
@@ -341,8 +349,7 @@ project-requirements-ai.md + definition-of-done-ai.md
 │  ├─ workshops/workshop-1.md                 │
 │  ├─ workshops/practice-1.md                 │
 │  ├─ workshops/materials-1.md                │
-│  ├─ workshops-teacher/workshop1/*           │
-│  └─ templates/test_agent_mocked.py          │
+│  └─ workshops-teacher/workshop1/*           │
 └─────────────────────────────────────────────┘
     ↓
 ┌─────────────────────────────────────────────┐
@@ -380,7 +387,8 @@ project-requirements-ai.md + definition-of-done-ai.md
 │  ├─ templates/pytest_llm_mock.py            │
 │  ├─ templates/retry_patterns.py             │
 │  ├─ templates/guardrails_example.py         │
-│  └─ templates/test_coverage_report.md       │
+│  ├─ templates/ci-assistant.yml              │
+│  └─ templates/test-coverage-report.md       │
 └─────────────────────────────────────────────┘
     ↓
 ┌─────────────────────────────────────────────┐
@@ -454,18 +462,18 @@ project-requirements-ai.md + definition-of-done-ai.md
 | Фаза 0: Фундамент | 12 / 12 | 100 % | готово |
 | Фаза 1: Цикл 1 — детализация | 4 / 5 | 80 % | в процессе |
 | Фаза 2: Циклы 2-4 | 24 / 24 | 100 % | готово |
-| Фаза 3: Циклы 5-6 | 15 / 22 | 68 % | в процессе |
+| Фаза 3: Циклы 5-6 | 22 / 22 | 100 % | готово |
 | Фаза 4: Циклы 7-8 | 0 / 14 | 0 % | не начато |
-| **Итого** | **55 / 77** | **71 %** | в процессе |
+| **Итого** | **62 / 77** | **81 %** | в процессе |
 
 ```
 Фаза 0: Фундамент                    ████████████████████ 100%
 Фаза 1: Цикл 1 — Детализация         ████████████████░░░░  80%
 Фаза 2: Циклы 2-4                    ████████████████████ 100%
-Фаза 3: Циклы 5-6                    █████████████░░░░░░░  68%
+Фаза 3: Циклы 5-6                    ████████████████████ 100%
 Фаза 4: Циклы 7-8                    ░░░░░░░░░░░░░░░░░░░░   0%
 
-Общий прогресс                       ██████████████░░░░░░  71%
+Общий прогресс                       ████████████████░░░░  81%
 ```
 
 ---
@@ -474,13 +482,12 @@ project-requirements-ai.md + definition-of-done-ai.md
 
 ### Немедленно (P0):
 
-1. Цикл 6, практика 6: `workshops/practice-6.md`, `workshops-teacher/practice6/practice-6-scenario.md`, шаблоны цикла 6 — по «Обязательствам воркшопа 6 практике 6» и «Обязательствам практики 5 воркшопу 6 и практике 6» (шаг 1.2, тесты Crew в отдельном каталоге и отдельным шагом CI, пять условий фальшивой LLM, явные `max_retries` и `timeout` в `get_llm()`, проверка `linter_result`). Воркшоп 6 — DONE 2026-11-14
-2. Цикл 6 (неделя 12): PR лучшего теста в бэкенд — после практики 6 «Конфигурирования», если она позже — в ДЗ практики 6; ожидаемый дубль `test_version` с каркасом тестов бэкенда
+1. Цикл 7, воркшоп 7 (неделя 13): `workshops/workshop-7.md`, `workshops/materials-7.md`, сценарий — по «Обязательствам практики 6 воркшопу 7 и циклам 7–8»: живой запуск после практики 6 часто заканчивается «Отказ кода» (циклу 7 разрешена правка `CODER_TASK` / `CODER_OUTPUT`), трассы `ai/traces/run-p6-*.log` для аудита логов, контекст 4096. Практика 6 — DONE 2026-11-16
 
 ### На этой неделе (P1):
 
-1. Цикл 6, заметка: тесты Tools из практики 2 запускают настоящий ruff (`find_ruff_bin()`), поэтому в job CI помощника ruff ставится из `requirements.txt`, а набор идёт 10–60 с. DoD уточнён: «менее 5 секунд» — только тесты с моками LLM в `tests/`; весь `tests/` (тесты инструментов и RAG — без CrewAI, Ollama и сети) — не дольше минуты; время — по шагу `tests/` в CI (Linux), а не по ноутбуку; шаг тестов Crew — без порога. Собственный `[tool.ruff]` помощника на `run_linter` не влияет (`--isolated`, тест `test_linter_ignores_config_outside_backend`) — не ослаблять этот тест при настройке CI
-2. Цикл 6 (неделя 12), заметка: тесты RAG импортируют `chromadb` (10–30 с на импорт) — учесть во времени job CI помощника; `langchain-text-splitters` и `httpx` уже в `requirements.txt`
+1. Цикл 7, заметка: настоящая `crewai.LLM` версии курса идёт по ветке нативного вызова функций, а программа (неделя 13), `templates/agent_logging.py` и чек-лист DoD рассчитаны на трассы Thought / Action / Observation — проверить вывод нативной ветки при планировании воркшопа 7, до правки формулировок
+2. Цикл 7, заметка: строки `Сбой запуска: …`, `вызовов LLM: …` и совет при сбое печатаются в stdout, на `capsys` стоят тесты Crew практики 6 — логирование цикла 7 не уводит их из stdout
 
 ### В этом месяце (P2):
 
@@ -515,7 +522,8 @@ project-requirements-ai.md + definition-of-done-ai.md
 | 2026-11-08 | 1.18 | Воркшоп 5 цикла 5 — DONE: `workshop-5.md`, `materials-5.md`, сценарий, карточки, эталоны. Формат: схема против кода, карточки сбоев, контракт результата таблицей, параллельная проверка на плохих ответах. Решения: схема — состав API, код — ответ; минимум полей от курса, значения `search_status` латиницей, `expected_fields` объектами; две обязательные проверки кодом на неделе 10; ветка `feature/api-contract`; retry: неделя 10 — запрос схемы, неделя 12 — LLM и fallback. README, `course-overview.md`, `project-requirements-ai.md`, `workshop-4-scenario.md` приведены в соответствие. Обязательства практике 5 — в разделе цикла 5. Счётчики 45/75. | a-limasov |
 | 2026-11-09 | 1.19 | Практика 5 цикла 5 — DONE: `practice-5.md`, сценарий, каркасы `templates/openapi_client.py`, `structured_output_example.py`, `assistant-cli.py` (копируется как `ai/__main__.py`), файл схемы `backend-week8-openapi.json`. `assistant-cli.py` перенесён из цикла 8 в цикл 5, `retry_patterns.py` — из цикла 5 в цикл 6. Решения: запуск тестов импортом через `generated/conftest.py`, CI помощника на неделе 10 не создаётся, `--isolated` пересматривается при появлении конфигурации ruff, при статусе не `found` свежий файл теста — отказ кода. Программа: pytest в бэкенде — на неделях 11–12. Добавлен блок обязательств практики 5 воркшопу 6 и практике 6. Счётчики: Фаза 3 — 10 / 20, Фаза 4 — 0 / 14, итого 50 / 75 | a-limasov |
 | 2026-11-15 | 1.20 | Воркшоп 6 цикла 6 — DONE: `workshop-6.md`, `materials-6.md`, сценарий, карточки, эталоны. Формат: что пропустили форма и код на настоящих итогах Crew → стратегии мокирования на трёх поломках → моки сценария и сбои вызова модели в `docs/reliability.md` → параллельная проверка чужих моков на поломках. Решения автора курса: обязательный минимум практики 6 — моки Crew, retry и fallback, CI, проверка кодом `linter_result`; тесты Crew на фальшивой LLM — отдельный каталог, своя команда pytest и отдельный шаг CI, `tests/` и `test_tests_do_not_import_crewai` не меняются; моки — `unittest.mock` и `monkeypatch`; «не менять `ai/crew_result.py`» уточнено, новые проверки — в слот TODO `check_result`; повторы — явные `max_retries` и `timeout` в `get_llm()` без своего цикла вокруг `kickoff`, fallback — сообщение, код возврата и совет человеку, автоматическое переключение — по выбору с ADR 006; PR лучшего теста в бэкенд — после практики 6 «Конфигурирования». DoD: тесты Crew и сценарий в CI, время быстрых тестов — по шагу `tests/` в CI. `syllabus.md`, `project-requirements-ai.md`, `course-overview.md`: библиотека моков — `unittest.mock` и `monkeypatch` вместо `pytest-mock` и `langchain-mock`. Цикл 5 — готово. Добавлен блок обязательств воркшопа 6 практике 6, шаблоны цикла 6 приведены к решениям. Счётчики: Фаза 3 — 15 / 22, итого 55 / 77 | a-limasov |
+| 2026-11-16 | 1.21 | Практика 6 цикла 6 — DONE: `practice-6.md`, сценарий, шаблоны `pytest_llm_mock.py` (копируется как `tests_crew/conftest.py`), `guardrails_example.py` (`ai/guardrails.py`), `retry_patterns.py` (`ai/llm_errors.py`), `ci-assistant.yml`, `test-coverage-report.md`; `test_agent_mocked.py` удалён. Решения автора курса: правило проверки `linter_result` записывает команда, курс требует вызов линтера кодом и два теста; `run_and_check` не меняется; `pytest-cov` в `requirements.txt`, в CI — отчёт без порога; PR лучшего теста — только без дубля, иначе причина; модель на занятии не вызывается, живой запуск — в ДЗ; фальшивая LLM — нативный вызов Tool. Проверено: workflow на GitHub Actions (зелёный, около минуты), прогоны двух сценариев (свой бэкенд — одна машина; «Заметки» — две машины, PowerShell 5.1), 8 живых запусков Crew. Тайминг: оценки прогонов 180–197 мин, перерасход принят автором курса. DoD и требования к AI-части: retry инструмента закрывают повтор запроса схемы и `max_retries` LLM. Обзор курса: `pytest-cov`. Материалы воркшопа 6 уточнены по факту практики 6. Добавлен блок обязательств практики 6 воркшопу 7 и циклам 7–8. Фаза 3 завершена. Счётчики: Фаза 3 — 22 / 22, итого 62 / 77 | a-limasov |
 
 ---
 
-**Следующее обновление:** После практики 6 (`practice-6`)
+**Следующее обновление:** После воркшопа 7 (`workshop-7`)
